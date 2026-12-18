@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "subminer",
+  "version": "1.0.0",
+  "name": "SubMiner",
+  "description": "Subs del dia arriba de la pantalla + mejoras cada 10 bloques picados.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.subminer.SubMiner"],
+    "client": ["com.subminer.SubMinerClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
