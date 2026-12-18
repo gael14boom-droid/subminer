@@ -14,8 +14,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.7
-      - run: gradle build
+      - name: Compilar
+        run: |
+          DIR=$(dirname "$(find . -name settings.gradle -not -path './.git/*' | head -n1)")
+          echo "Proyecto encontrado en: $DIR"
+          cd "$DIR"
+          gradle build
       - uses: actions/upload-artifact@v4
         with:
           name: subminer-mod
-          path: build/libs/subminer-1.0.0.jar
+          path: "**/build/libs/subminer-1.0.0.jar"
